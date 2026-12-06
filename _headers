@@ -1,0 +1,14 @@
+/foreman-dispatch/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/foreman-dispatch/foreman_dispatch.network.json
+  Access-Control-Allow-Origin: *
+/foreman-dispatch/links.json
+  Access-Control-Allow-Origin: *
+/foreman-dispatch/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/foreman-dispatch/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/foreman-dispatch/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/foreman-dispatch/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

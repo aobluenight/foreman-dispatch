@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🛠️ Foreman AI</title>
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+<div id="app" data-ns-layout="composed">
+  <section class="editorial-rail" aria-labelledby="foreman-heading">
+    <div class="rail-content">
+      <p class="rail-kicker">A one-person factory's dispatch bench</p>
+      <h1 class="rail-title" id="foreman-heading">Tickets,<em>dispatched.</em></h1>
+      <p class="rail-copy">Foreman AI turns "things I should do" into tracked work orders — planned, executed, and human-gated, with an append-only evidence trail. Pure data agent network, runs in your browser, your keys never leave it.</p>
+      <div class="service-ledger" aria-label="Dispatch process">
+        <div class="ledger-item"><span class="ledger-no">01</span><span class="ledger-label">Describe the job</span></div>
+        <div class="ledger-item"><span class="ledger-no">02</span><span class="ledger-label">Triage &amp; plan</span></div>
+        <div class="ledger-item"><span class="ledger-no">03</span><span class="ledger-label">Confirm &amp; execute</span></div>
+        <div class="ledger-item"><span class="ledger-no">04</span><span class="ledger-label">Human gate to done</span></div>
+      </div>
+      <p class="rail-note">Sandboxed demo ledger (localStorage, prefix ns_foreman_) · Receipts reported verbatim · Every write needs your approval</p>
+    </div>
+  </section>
+  <section class="work-surface" aria-label="Foreman AI dispatch workbench">
+    <div data-ns-slot="header"></div>
+    <div class="surface-intro">
+      <p>Describe a job for the shop — a fix, a summary, anything that deserves a work order. The foreman triages it, proposes the exact browser action, and pauses for your confirmation before anything is written. State advances pass a human gate before done.</p>
+      <span class="service-mark">Foreman AI<br />An open agentic web edition</span>
+    </div>
+    <main data-ns-slot="chat"></main>
+    <details class="agent-drawer" open="">
+      <summary>Agents on the shop floor</summary>
+      <aside data-ns-slot="agents"></aside>
+    </details>
+    <footer class="surface-footer">
+      <span>Your API key stays in this browser. Demo tickets are English fiction in a localStorage sandbox.</span>
+      <details class="model-settings">
+        <summary aria-label="AI model settings">⚙ AI model settings</summary>
+        <div data-ns-slot="settings"></div>
+      </details>
+    </footer>
+  </section>
+</div>
+
+  <script type="module">
+    import { boot } from "./runtime/index.js";
+    const siteBase = new URL("./", window.location.href).href;
+    boot("#app", {
+      originUrl: siteBase,
+      sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
+    }).then(async (runtime) => {
+      try {
+        const site = await import("./site.js");
+        await site.customize?.({ root: document.querySelector("#app"), runtime });
+      } catch (e) {
+        console.error("Site customization error", e);
+      }
+    }).catch((e) => {
+      const a = document.querySelector("#app"); if (a) a.textContent = "Boot error: " + e.message;
+      console.error(e);
+    });
+  </script>
+</body>
+</html>

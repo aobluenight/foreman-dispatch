@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "foreman_dispatch",
+      "front_man": "foreman",
+      "aliases": [
+        "foreman_dispatch",
+        "foreman"
+      ],
+      "url": "https://aobluenight.github.io/foreman-dispatch/foreman_dispatch"
+    }
+  ],
+  "imports": [],
+  "site": "https://aobluenight.github.io/foreman-dispatch",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

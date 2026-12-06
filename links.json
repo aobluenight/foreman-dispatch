@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "foreman_dispatch": {
+      "shop_ledger": "https://aobluenight.github.io/shop-ledger/shop_ledger"
+    }
+  }
+}
